@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memoria Distorsionada — Merlina Apesteguía</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Space+Grotesk:wght@300;400;500;700&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="vhs-noise-canvas" class="vhs-overlay" aria-hidden="true"></canvas>
+  <div class="vhs-scanlines vhs-overlay" aria-hidden="true"></div>
+  <div class="vhs-vignette vhs-overlay" aria-hidden="true"></div>
+
+  <div class="ui-decor ink-blob ink-amber" aria-hidden="true"></div>
+  <div class="ui-decor ink-blob ink-magenta" aria-hidden="true"></div>
+  <div class="ui-decor ink-blob ink-cyan" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Navegación principal">
+      <a href="#inicio" class="brand mono">REC ● MEMORIA_DISTORSIONADA</a>
+      <button type="button" class="nav-toggle mono" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir o cerrar menú">☰ MENU</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#poetica">Motivación</a></li>
+        <li><a href="#proyecto-3d">Proceso</a></li>
+        <li><a href="#antecedentes">Antecedentes</a></li>
+        <li><a href="#marco-teorico">Marco Teórico</a></li>
+        <li><a href="#autoria">Autoría</a></li>
+        <li><a href="https://drive.google.com/file/d/1bRckuVRCdDDfyqEnUWtPSkQeY-QKkLad/view?usp=drive_link" target="_blank" rel="noopener" style="color:var(--amber);">Informe ↗</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- UMBRAL: INICIO + MUESTRA -->
+    <section id="inicio" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="vhs-hud mono">
+            <span>PLAY ▶</span>
+            <span>SP · 00:00:00:00</span>
+            <span>CH-01 SINOPSIS</span>
+          </div>
+          <p class="eyebrow mono">Proyecto Integrador · Cátedra Serrano Gómez — Proyecto Visual 3 · ATAM (UNA)</p>
+          <h1 class="hero-title rgb-split">Memoria<br />distorsionada</h1>
+          <p class="hero-subtitle">Por <strong>Merlina Apesteguía</strong> — Artes Multimediales</p>
+          <p class="hero-synopsis">
+            Instalación performática interactiva que explora la memoria y la percepción a través de una hibridación entre tecnologías analógicas y digitales. El proyecto se centra en la manipulación de luz y sonido en tiempo real, generando un entorno inmersivo que distorsiona y transforma las imágenes de la infancia de la artista capturadas en VHS.
+          </p>
+          <div class="ui-artifacts mono">
+            <span class="artifact-pill">📼 CINTA VHS</span>
+            <span class="artifact-pill">📹 CÁMARA VHS</span>
+            <span class="artifact-pill">🧪 TINTAS Y REFRACCION</span>
+            <a href="https://drive.google.com/file/d/1bRckuVRCdDDfyqEnUWtPSkQeY-QKkLad/view?usp=drive_link" target="_blank" rel="noopener" class="artifact-pill" style="text-decoration:none; border-color:var(--amber);">📄 Informe escrito ↗</a>
+          </div>
+        </div>
+
+        <figure class="hero-media">
+          <img src="./recursos/portada.jpg" alt="Memoria distorsionada" />
+        </figure>
+      </div>
+    </section>
+
+    <section id="muestra" class="fullscreen-video-section">
+      <video class="fullscreen-video" src="./recursos/muestra_proceso.mov" controls autoplay muted loop playsinline preload="metadata"></video>
+    </section>
+
+    <!-- 01 · LA OBRA Y LA MIRADA -->
+    <section id="poetica" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag mono">01 // LA OBRA Y LA MIRADA</span>
+          <h2 class="rgb-split">Motivación</h2>
+        </div>
+        <div class="cards-grid cols-3">
+          <article class="card">
+            <span class="badge mono">01 · ARCHIVO Y AUSENCIA</span>
+            <h4>Del ensayo óptico al archivo íntimo</h4>
+            <p>Mis búsquedas previas con modulación de luz, superficies curvas y estereoscopía decantaron en el trabajo con el archivo VHS familiar: no como nostalgia cerrada, sino como huella material de una ausencia que solo vuelve a existir cuando se la interviene en presente.</p>
+          </article>
+          <article class="card">
+            <span class="badge mono">02 · GESTO SIN BOTONERA</span>
+            <h4>El dispositivo como extensión corporal</h4>
+            <p>Elegí prescindir de botoneras, teclados o pantallas de control en escena. Tocar los frascos de tinta con cinta de cobre, verter pigmento sobre el vidrio esmerilado y activar el carrusel óptico convierte a Arduino, TouchDesigner y Resolume en una extensión directa del gesto performático.</p>
+          </article>
+          <article class="card">
+            <span class="badge mono">03 · FRAGILIDAD DEL RECUERDO</span>
+            <h4>Entre la nitidez y la saturación</h4>
+            <p>El pasaje IM1 → IM2, el ruido magnético, la refracción en CDs y la dosificación entre limpieza y desborde interrogan la fragilidad de la memoria, abriendo un recorrido visual en 360° donde cada espectador construye su propia lectura.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · DISPOSITIVO E INSTANCIAS (ESCENA 3D ORGÁNICA + DROP BOX) -->
+    <section id="proyecto-3d" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag mono">03 // DISPOSITIVO E INSTANCIAS</span>
+          <h2 class="rgb-split">Montaje 3D Interactivo</h2>
+          <p style="color:var(--muted); margin-top:6px;">Recorré la cinta VHS o tocá los puntos luminosos en el espacio 3D para explorar el dispositivo, el circuito y las Polaroids del proceso.</p>
+        </div>
+
+        <div id="recorrido-vhs" class="vhs-tape-track" style="margin-bottom: 24px;">
+          <div class="tape-step" tabindex="0">
+            <span class="tape-node"></span>
+            <span class="step-tag mono">INICIO</span>
+            <div class="tape-detail"><p>Oscuridad → Fade in captura en vivo Filmadora en proyección.</p></div>
+          </div>
+          <div class="tape-step" tabindex="0">
+            <span class="tape-node"></span>
+            <span class="step-tag mono">INSTANCIA 1</span>
+            <div class="tape-detail"><p>Proyección de videos VHS + sonido de mar</p></div>
+          </div>
+          <div class="tape-step" tabindex="0">
+            <span class="tape-node"></span>
+            <span class="step-tag mono">INSTANCIA 2</span>
+            <div class="tape-detail"><p>Tinta 1 activa efecto líquido desde TouchDesigner + sonido de mar y voces lejanas</p></div>
+          </div>
+          <div class="tape-step" tabindex="0">
+            <span class="tape-node"></span>
+            <span class="step-tag mono">INSTANCIA 3</span>
+            <div class="tape-detail"><p>Tinta 2 activando carrusel de prismas/CDs + Tintas 3 feedback + sonidos en loop de "merlina"</p></div>
+          </div>
+          <div class="tape-step" tabindex="0">
+            <span class="tape-node"></span>
+            <span class="step-tag mono">CIERRE</span>
+            <div class="tape-detail"><p>Tintas 3 feedback y apagado de proyección + sonido de mar</p></div>
+          </div>
+        </div>
+
+        <div class="stage-3d-layout">
+          <div class="canvas-3d-shell" id="three-stage">
+            <div class="hud-3d-top">
+              <span class="hud-3d-badge mono">● SALA 3D · 360°</span>
+              <div class="hud-3d-nav">
+                <button type="button" class="btn-3d-nav active mono" data-3d-section="general">General</button>
+                <button type="button" class="btn-3d-nav mono" data-3d-section="hardware">Hardware</button>
+                <button type="button" class="btn-3d-nav mono" data-3d-section="software">Software</button>
+                <button type="button" class="btn-3d-nav mono" data-3d-section="galeria">Polaroids</button>
+              </div>
+            </div>
+
+            <div id="three-canvas-wrap"></div>
+
+            <div class="hud-3d-hint mono">un dedo / arrastrar: girar · dos dedos / rueda: zoom · clic en anillos luminosos</div>
+          </div>
+
+          <aside class="dropbox-panel" id="dropbox-panel" aria-label="Drop box de inspección técnica">
+            <div class="dropbox-header">
+              <span class="dropbox-title mono" id="dropbox-title">[GENERAL]</span>
+              <button type="button" class="dropbox-toggle mono" id="dropbox-toggle" aria-expanded="true">Cerrar ✕</button>
+            </div>
+            <div class="dropbox-body" id="dropbox-body"></div>
+            <div class="dropbox-footer"></div>
+          </aside>
+        </div>
+
+        
+      </div>
+    </section>
+
+    <!-- 03 · PROCESO Y MONTAJE -->
+    <section id="videos-proceso" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="rgb-split">Galería del Proceso</h2>
+        </div>
+        <div class="videos-grid">
+          <article class="video-card">
+            <video src="./recursos/Integrador.webm" controls preload="metadata"></video>
+            <div class="card-body"><h4>Recorrido 3D</h4></div>
+          </article>
+          <article class="video-card">
+            <video src="./recursos/inicio_muestra.mp4" controls preload="metadata"></video>
+            <div class="card-body"><h4>Inicio de muestra</h4></div>
+          </article>
+          <article class="video-card">
+            <video src="./recursos/practica2.mp4" controls preload="metadata"></video>
+            <div class="card-body"><h4>Práctica de Procesamiento</h4></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · GENEALOGÍA Y REFERENTES -->
+    <section id="antecedentes" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag mono">04 // GENEALOGÍA Y REFERENTES</span>
+          <h2 class="rgb-split">Antecedentes</h2>
+        </div>
+
+        <div class="segmented-grid">
+          <article class="seg-card">
+            <img src="./recursos/solidos complejos.png" data-alt-src="./recursos/solidos complejos2.jpg" alt="Sólidos complejos" />
+            <div class="seg-info">
+              <span class="badge mono">01</span>
+              <h4>Sólidos complejos</h4>
+              <p>Larga exposición, figuras circulares, paleta rosa/verde/cian y profundidad en eje Z.</p>
+            </div>
+          </article>
+          <article class="seg-card">
+            <video src="./recursos/practica1.mp4" controls preload="metadata"></video>
+            <div class="seg-info">
+              <span class="badge mono">02</span>
+              <h4>Modulación de luz</h4>
+              <p>Fuentes móviles, objetos translúcidos/opacos y montaje sonoro abstracto.</p>
+            </div>
+          </article>
+          <article class="seg-card">
+            <img src="./recursos/pantallas_no_planas.jpg" data-alt-src="./recursos/pantallas no planas 2.png" alt="Pantallas no planas" />
+            <div class="seg-info">
+              <span class="badge mono">03</span>
+              <h4>Pantallas no planas</h4>
+              <p>Superficies curvas/circulares, esferas y placas; vigilancia y auto-observación.</p>
+            </div>
+          </article>
+          <article class="seg-card">
+            <img src="./recursos/estereoscopia.jpg" data-alt-src="./recursos/estereoscopia2.jpg" alt="Estereoscopía" />
+            <div class="seg-info">
+              <span class="badge mono">04</span>
+              <h4>Estereoscopía</h4>
+              <p>Fotografías familiares con acetatos rojo y cian inspiradas en <em>"Ausencias"</em> de Gustavo Germano.</p>
+            </div>
+          </article>
+          <article class="seg-card">
+            <img src="./recursos/procesamiento en tiempo real.jpg" data-alt-src="./recursos/procesamiento en tiempo real2.jpg" alt="Procesamiento en tiempo real" />
+            <div class="seg-info">
+              <span class="badge mono">05</span>
+              <h4>Procesamiento en tiempo real</h4>
+              <p>VHS digitalizados, Resolume Arena, cámara en vivo, retroproyector, tintas, acetatos, CDs y espejos.</p>
+            </div>
+          </article>
+          <article class="seg-card">
+            <video src="./recursos/practica.mp4" controls preload="metadata"></video>
+            <div class="seg-info">
+              <span class="badge mono">06</span>
+              <h4>Performática visual</h4>
+              <p>Performance con TouchDesigner, Processing, Resolume Arena, retroproyector y audio VHS con reverb en 360°.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-header" id="referentes" style="margin-top: 64px;">
+          <h2 class="rgb-split">Referentes</h2>
+        </div>
+
+        <div class="segmented-grid referentes-row">
+          <article class="seg-card">
+            <img src="./recursos/RaumZeitPiraten.png" data-alt-src="./recursos/RaumZeitPiraten2.png" alt="Raum ZeitPiraten" />
+            <div class="seg-info">
+              <h4>Raum ZeitPiraten</h4>
+              <p>Instrumentos optoacústicos, espejos, lupas y ruptura de formatos rígidos.</p>
+            </div>
+          </article>
+          <article class="seg-card">
+            <img src="./recursos/André Kertész.png" data-alt-src="./recursos/André Kertész2.png" alt="André Kertész" />
+            <div class="seg-info">
+              <h4>André Kertész</h4>
+              <p>Serie <em>"Distorsiones"</em>: espejos cóncavos/convexos y anamorfosis poética.</p>
+            </div>
+          </article>
+          <article class="seg-card">
+            <img src="./recursos/ManuelReyes.jpg" data-alt-src="./recursos/ManuelReyes.jpg2.jpg" alt="Manuel Reyes" />
+            <div class="seg-info">
+              <h4>Manuel Reyes</h4>
+              <p>Retroproyector, líquidos y sinestesia en tiempo real.</p>
+            </div>
+          </article>
+          <article class="seg-card">
+            <img src="./recursos/László Moholy-Nagy.png" alt="László Moholy-Nagy" />
+            <div class="seg-info">
+              <h4>László Moholy-Nagy</h4>
+              <p><em>"Modulador espacio-luz"</em>La luz como material plástico en movimiento.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · MARCO TEÓRICO Y PROBLEMÁTICAS -->
+<section id="marco-teorico" class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag mono">05 // MARCO TEÓRICO Y PROBLEMÁTICAS</span>
+      <h2 class="rgb-split">Bibliografía</h2>
+    </div>
+
+    <div class="biblio-carousel-wrap" aria-label="Carrusel de ejes teóricos">
+      <div id="eje-panel" class="biblio-carousel"></div>
+      <div id="biblio-dots" class="biblio-dots mono" aria-hidden="true"></div>
+    </div>
+
+        <h3 class="mono" style="color:var(--amber); margin-bottom:14px; font-size:0.95rem;">5 PROBLEMÁTICAS VISUALES DE LA OBRA</h3>
+        <div class="problem-dropdowns" style="margin-bottom:32px;">
+          <article class="problem-row" tabindex="0">
+            <div class="problem-head"><span class="badge mono">01</span><h4>Geometría, lenguaje visual y espacio visual</h4><span class="problem-arrow mono">+</span></div>
+            <div class="problem-body"><p>Dinámica geométrica y proyecciones anamórficas generadas mediante prismas tipo caireles, lupas, CDs y espejos suspendidos, que descomponen la imagen y transforman la percepción espacial según el recorrido en 360°.</p></div>
+          </article>
+          <article class="problem-row" tabindex="0">
+            <div class="problem-head"><span class="badge mono">02</span><h4>Dimensión temporal entre pasado VHS y presente en vivo</h4><span class="problem-arrow mono">+</span></div>
+            <div class="problem-body"><p>Articulación del tiempo entre los recuerdos domésticos de infancia grabados en cinta VHS y la manipulación performática en tiempo real sobre el retroproyector, generando estelas de exposición prolongada y rebobinados.</p></div>
+          </article>
+          <article class="problem-row" tabindex="0">
+            <div class="problem-head"><span class="badge mono">03</span><h4>Propiedades físicas de materiales, luz y color</h4><span class="problem-arrow mono">+</span></div>
+            <div class="problem-body"><p>Interacción directa de tintas líquidas, acetatos de color, CDs, prismas y espejos con el haz lumínico del proyector, modificando la densidad, temperatura cromática y refracción en el espacio y el tiempo.</p></div>
+          </article>
+          <article class="problem-row" tabindex="0">
+            <div class="problem-head"><span class="badge mono">04</span><h4>Umbrales de visibilidad y ambigüedad perceptiva</h4><span class="problem-arrow mono">+</span></div>
+            <div class="problem-body"><p>Exploración de la relación figura-fondo, la superposición de capas sobre tules dobles, círculos y esferas de papel de arroz, y los límites entre lo nítido, lo borroso y la memoria fragmentada.</p></div>
+          </article>
+          <article class="problem-row" tabindex="0">
+            <div class="problem-head"><span class="badge mono">05</span><h4>Relación visual, óptica, táctil, corporal y sinestésica</h4><span class="problem-arrow mono">+</span></div>
+            <div class="problem-body"><p>Cruce sensorial donde el tacto sobre los frascos de tinta con cinta de cobre activa el carrusel físico y los procesos digitales en TouchDesigner/Resolume, dialogando con el paisaje sonoro de voces de infancia, mar y cinta VHS.</p></div>
+          </article>
+        </div>
+
+        <h3 class="mono" style="color:var(--amber); margin-bottom:14px; font-size:0.95rem;">BIBLIOGRAFÍA ELECTIVA</h3>
+        <div class="cards-grid cols-3">
+          <article class="card">
+            <span class="badge mono">MOHOLY-NAGY</span>
+            <h4>La nueva visión / Modulador espacio-luz</h4>
+            <p>Luz, movimiento, transparencia y dispositivos ópticos como materias constructivas; vínculo con retroproyector intervenido, prismas, CDs, espejos y tules.</p>
+          </article>
+          <article class="card">
+            <span class="badge mono">JEAN-PAUL SARTRE</span>
+            <h4>La imaginación</h4>
+            <p>La imagen como acto de conciencia ligado a la ausencia y mediado por análogos/soportes; vínculo con los VHS de infancia reactivados en vivo.</p>
+          </article>
+          <article class="card">
+            <span class="badge mono">SIMÓN MARCHÁN FIZ</span>
+            <h4>El arte y el computador (Cap. V)</h4>
+            <p>Pasaje del objeto cerrado al sistema, parámetros y retroalimentación en tiempo real: Tintas (A0–A2) → Arduino → TouchDesigner → Resolume → Pure Data.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · AUTORÍA -->
+    <section id="autoria" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag mono">06 // AUTORÍA</span>
+          <h2 class="rgb-split">Merlina Apesteguía</h2>
+        </div>
+        <div class="autoria-grid">
+          <div class="autoria-photos">
+            <img src="./recursos/autoria_1.jpg" alt="Merlina Apesteguía" class="autoria-img img-a" />
+            <img src="./recursos/autoria_2.jpg" alt="Merlina Apesteguía — archivo VHS infancia" class="autoria-img img-b" />
+          </div>
+          <div class="card">
+            <p style="font-size: 1rem; line-height: 1.75; color: var(--text);">
+              <strong>Merlina Apesteguía</strong> (Buenos Aires, 2001) es artista multimedia, VJ, fotógrafa, diseñadora y programadora artística que cruza teatro, tecnología e interactividad en piezas escénicas e instalaciones multimediales. Trabaja como <em>freelance</em> desde 2021 creando visuales, animaciones, ilustraciones y retratos para teatro, marcas y proyectos artísticos, y estudia la Licenciatura en Artes Multimediales en la UNA, con formación en dirección de arte y escenografía.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <button class="lightbox-close mono" aria-label="Cerrar">[X]</button>
+    <button class="lightbox-nav prev mono" aria-label="Anterior">‹</button>
+    <img id="lightbox-img" src="" alt="" />
+    <video id="lightbox-video" controls preload="metadata" style="display:none; max-width:90vw; max-height:78vh;"></video>
+    <button class="lightbox-nav next mono" aria-label="Siguiente">›</button>
+    <p id="lightbox-caption" class="mono"></p>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="mono">MEMORIA DISTORSIONADA — MERLINA APESTEGUÍA · CÁTEDRA SERRANO GÓMEZ · UNA</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="escena3d_organica.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
