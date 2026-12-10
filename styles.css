@@ -467,6 +467,7 @@ body.is-rewinding .vhs-scanlines {
   background: var(--amber);
   transform: scale(1.25);
 }
+
 .biblio-arrow {
   position: absolute;
   top: 50%;
@@ -613,9 +614,6 @@ body.is-rewinding .vhs-scanlines {
 
   .plan-custom { padding: 14px; overflow-x: auto; }
   .plan-svg { min-width: 620px; }
-
-  .eje-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
-  .eje-tab { flex: 0 0 auto; }
 
   .autoria-photos { max-width: 280px; margin: 0 auto; width: 100%; }
 
