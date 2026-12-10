@@ -360,6 +360,57 @@ document.querySelectorAll('.plan-tab').forEach(el => {
   );
 })();
 
+// Flechas para deslizar el carrusel de bibliografía
+(function initBiblioArrows() {
+  const carousel = document.getElementById('eje-panel');
+  if (!carousel) return;
+
+  const wrap = carousel.closest('.biblio-carousel-wrap') || carousel.parentElement;
+  if (!wrap) return;
+
+  let prevBtn = document.getElementById('biblio-prev');
+  let nextBtn = document.getElementById('biblio-next');
+
+  if (!prevBtn) {
+    prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.id = 'biblio-prev';
+    prevBtn.className = 'biblio-arrow biblio-prev mono';
+    prevBtn.setAttribute('aria-label', 'Anterior');
+    prevBtn.textContent = '‹';
+    wrap.insertBefore(prevBtn, carousel);
+  }
+
+  if (!nextBtn) {
+    nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.id = 'biblio-next';
+    nextBtn.className = 'biblio-arrow biblio-next mono';
+    nextBtn.setAttribute('aria-label', 'Siguiente');
+    nextBtn.textContent = '›';
+    carousel.insertAdjacentElement('afterend', nextBtn);
+  }
+
+  function stepCarousel(dir) {
+    const firstSlide = carousel.querySelector('.biblio-slide');
+    const slideWidth = firstSlide
+      ? firstSlide.getBoundingClientRect().width + 16
+      : carousel.clientWidth + 16;
+    const maxScroll = Math.max(0, carousel.scrollWidth - carousel.clientWidth);
+
+    if (dir < 0 && carousel.scrollLeft <= 4) {
+      carousel.scrollTo({ left: maxScroll, behavior: 'smooth' });
+    } else if (dir > 0 && carousel.scrollLeft >= maxScroll - 4) {
+      carousel.scrollTo({ left: 0, behavior: 'smooth' });
+    } else {
+      carousel.scrollBy({ left: dir * slideWidth, behavior: 'smooth' });
+    }
+  }
+
+  prevBtn.addEventListener('click', () => stepCarousel(-1));
+  nextBtn.addEventListener('click', () => stepCarousel(1));
+})();
+
 // HUD VHS al scrollear
 (function initVhsHud() {
   const hud = document.querySelector('.vhs-hud');
