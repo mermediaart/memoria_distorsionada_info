@@ -467,6 +467,75 @@ body.is-rewinding .vhs-scanlines {
   background: var(--amber);
   transform: scale(1.25);
 }
+.biblio-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--amber);
+  border: 1px solid var(--amber);
+  font-size: 1.4rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.biblio-arrow:hover {
+  background: var(--amber);
+  color: var(--bg);
+}
+
+.biblio-prev {
+  left: -14px;
+}
+
+.biblio-next {
+  right: -14px;
+}
+
+@media (max-width: 768px) {
+  .biblio-arrow {
+    position: static;
+    transform: none;
+    width: 34px;
+    height: 34px;
+    font-size: 1.2rem;
+  }
+
+  .biblio-carousel-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  #eje-panel.biblio-carousel {
+    flex: 0 0 100%;
+    order: 1;
+  }
+
+  #biblio-prev {
+    order: 2;
+  }
+
+  #biblio-next {
+    order: 3;
+  }
+
+  #biblio-dots.biblio-dots {
+    flex: 0 0 100%;
+    order: 4;
+    margin-top: 2px;
+  }
+}
 
 .plan-viewer {
   background: var(--bg); border: 1px solid var(--amber); border-radius: 12px; overflow: hidden;
