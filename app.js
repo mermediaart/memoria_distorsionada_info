@@ -360,55 +360,58 @@ document.querySelectorAll('.plan-tab').forEach(el => {
   );
 })();
 
-// Flechas para deslizar el carrusel de bibliografía
 (function initBiblioArrows() {
   const carousel = document.getElementById('eje-panel');
-  if (!carousel) return;
+  const prevBtn = document.getElementById('biblio-prev');
+  const nextBtn = document.getElementById('biblio-next');
+  if (!carousel || !prevBtn || !nextBtn) return;
 
-  const wrap = carousel.closest('.biblio-carousel-wrap') || carousel.parentElement;
-  if (!wrap) return;
-
-  let prevBtn = document.getElementById('biblio-prev');
-  let nextBtn = document.getElementById('biblio-next');
-
-  if (!prevBtn) {
-    prevBtn = document.createElement('button');
-    prevBtn.type = 'button';
-    prevBtn.id = 'biblio-prev';
-    prevBtn.className = 'biblio-arrow biblio-prev mono';
-    prevBtn.setAttribute('aria-label', 'Anterior');
-    prevBtn.textContent = '‹';
-    wrap.insertBefore(prevBtn, carousel);
+  function getSlides() {
+    return Array.from(carousel.querySelectorAll('.biblio-slide'));
   }
 
-  if (!nextBtn) {
-    nextBtn = document.createElement('button');
-    nextBtn.type = 'button';
-    nextBtn.id = 'biblio-next';
-    nextBtn.className = 'biblio-arrow biblio-next mono';
-    nextBtn.setAttribute('aria-label', 'Siguiente');
-    nextBtn.textContent = '›';
-    carousel.insertAdjacentElement('afterend', nextBtn);
+  function updateDots(activeIdx) {
+    const dots = document.querySelectorAll('#biblio-dots .biblio-dot-item');
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === activeIdx));
   }
 
-  function stepCarousel(dir) {
-    const firstSlide = carousel.querySelector('.biblio-slide');
-    const slideWidth = firstSlide
-      ? firstSlide.getBoundingClientRect().width + 16
-      : carousel.clientWidth + 16;
-    const maxScroll = Math.max(0, carousel.scrollWidth - carousel.clientWidth);
-
-    if (dir < 0 && carousel.scrollLeft <= 4) {
-      carousel.scrollTo({ left: maxScroll, behavior: 'smooth' });
-    } else if (dir > 0 && carousel.scrollLeft >= maxScroll - 4) {
-      carousel.scrollTo({ left: 0, behavior: 'smooth' });
-    } else {
-      carousel.scrollBy({ left: dir * slideWidth, behavior: 'smooth' });
-    }
+  function getCurrentIndex() {
+    const slides = getSlides();
+    if (!slides.length) return 0;
+    const step = carousel.clientWidth + 16;
+    if (!step) return 0;
+    return Math.min(slides.length - 1, Math.max(0, Math.round(carousel.scrollLeft / step)));
   }
 
-  prevBtn.addEventListener('click', () => stepCarousel(-1));
-  nextBtn.addEventListener('click', () => stepCarousel(1));
+  function goToSlide(index) {
+    const slides = getSlides();
+    if (!slides.length) return;
+    const targetIdx = (index + slides.length) % slides.length;
+    const prevSnap = carousel.style.scrollSnapType;
+    const prevBehavior = carousel.style.scrollBehavior;
+
+    carousel.style.scrollSnapType = 'none';
+    carousel.style.scrollBehavior = 'auto';
+    carousel.scrollLeft = targetIdx * (carousel.clientWidth + 16);
+    updateDots(targetIdx);
+
+    requestAnimationFrame(() => {
+      carousel.style.scrollSnapType = prevSnap || '';
+      carousel.style.scrollBehavior = prevBehavior || '';
+    });
+  }
+
+  prevBtn.addEventListener('click', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    goToSlide(getCurrentIndex() - 1);
+  });
+
+  nextBtn.addEventListener('click', e => {
+    e.preventDefault();
+    e.stopPropagation();
+    goToSlide(getCurrentIndex() + 1);
+  });
 })();
 
 // HUD VHS al scrollear
