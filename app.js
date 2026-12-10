@@ -272,47 +272,47 @@ document.querySelectorAll('.plan-tab').forEach(el => {
 });
 
 // Marco Teórico: Carrusel deslizable sin botones de pestañas
+// Marco Teórico: Carrusel deslizable con redacción narrativa
 (function initMarcoTeorico() {
   const ejes = [
     {
       t: '01. Estatuto de la imagen y sus tres dimensiones',
-      c: 'Imagen óptico-háptica ligada al cuerpo y la presencia de lo ausente; paso de archivo VHS latente a presencia viva mediante indicios e íconos fragmentados.',
-      k: 'Materialidad (VHS, retroproyector, tintas, cobre, tules, prismas, CDs) · Morfología (luz, color, textura, figura-contrafonda) · Semántica (carga afectiva y mnémica).'
+      p1: 'En "Memoria distorsionada", la imagen funciona como una huella óptico-háptica ligada al cuerpo y a la presencia de lo ausente: los videos de la infancia en VHS dejan de ser un registro cerrado para volver a existir  mediante indicios, fragmentos y superposiciones.',
+      p2: 'La materialidad analógica y digital —cinta VHS, retroproyector intervenido, tintas líquidas, cinta de cobre, tules, prismas y CDs— modela la morfología de la luz, el color y la textura, cargando la proyección de una dimensión afectiva que interpela a quien recorre la sala.'
     },
     {
       t: '02. Procesamiento analógico y digital (IM1 → IM2)',
-      c: 'Transformación sucesiva del archivo VHS como metáfora de la memoria que se deforma, filtra y pierde o gana información.',
-      k: 'Realimentación / copia sobre copia (estelas, baja de FPS, zoom loop, rebobinado/glitch) + intervención directa con tintas/veladuras y anamorfosis óptica.'
+      p1: 'La transformación sucesiva del archivo VHS funciona como una metáfora de la memoria humana: cada vez que un recuerdo se evoca, se deforma, se filtra y pierde o gana información. El pasaje de la imagen original a la imagen procesada hace visible esa fragilidad.',
+      p2: 'A través de procesos de realimentación, baja de fotogramas por segundo en TouchDesigner, estelas de exposición prolongada, rebobinados y glitch, sumados a la intervención directa con tintas y anamorfosis óptica, el archivo familiar se reescribe en tiempo real.'
     },
     {
       t: '03. Estructura, plano base y proporciones',
-      c: 'Desborde del plano rectangular hacia el espacio 360° mediante tules verticales, círculos y esferas de papel de arroz.',
-      k: 'Líneas y puntos notables (vértices, diagonales, medianas, centro) y proporciones (1:1 en círculos) para definir anclajes de luz y fugas espaciales.'
+      p1: 'La instalación desborda el encuadre rectangular tradicional para expandirse hacia un espacio envolvente de diferentes pantallas no convencionales, donde el espectador puede circular libremente y atravesar distintos planos de proyección.',
+      p2: 'Las pantallas translúcidas distribuidos en la sala, establecen puntos de anclaje lumínico, simetrías y fugas espaciales que fragmentan la proyección en múltiples direcciones simultáneas.'
     },
     {
       t: '04. Luz, color y paletas cromáticas',
-      c: 'El color como sensación relacional y tensión entre consonancia y disonancia para traducir recuerdos nítidos, velados o perturbados.',
-      k: 'Cruce entre sistema aditivo (proyector RGB) y sustractivo (tintas, acetatos, veladuras) con variaciones de matiz, saturación y luminosidad.'
+      p1: 'El color opera como una sensación relacional en permanente tensión entre consonancia y disonancia, traduciendo visualmente el contraste entre los recuerdos nítidos y aquellos que aparecen difusos o alterados por intervenciones.',
+      p2: 'En el dispositivo se cruzan el sistema aditivo de la proyección digital RGB con el sistema sustractivo de las tintas líquidas sobre el vidrio esmerilado, y efectos digitales, generando variaciones constantes de matiz, saturación y temperatura lumínica.'
     },
     {
       t: '05. Textura óptica y háptica',
-      c: 'Umbral entre lo táctil y lo óptico (ilusiones hápticas, sinestesia) y paso de textura a forma por condensación.',
-      k: 'Reflexión especular/difusa y refracción transparente/traslúcida en acetatos, tules, papel de arroz, espejos y CDs; paletas homogéneas y heterogéneas.'
+      p1: 'La obra explora el umbral entre lo táctil y lo óptico, provocando ilusiones hápticas y cruces sinestésicos donde la textura visual adquiere densidad física.',
+      p2: 'La reflexión difusa de los CDs, combinada con la refracción transparente y traslúcida de los prismas, los tules, construye superficies cambiantes donde conviven paletas homogéneas y contrastes heterogéneos.'
     },
     {
       t: '06. Relaciones fondo-figura',
-      c: 'Dialéctica figura/contrafonda como metáfora de recuerdos que emergen nítidos o se disuelven en el ruido.',
-      k: 'Alto contraste (ambigüedad/reversibilidad) y bajo contraste (fusión y transparencia en capas superpuestas de tul) + variación de complejidad.'
+      p1: 'La dialéctica entre figura y fondo traduce la dinámica misma del recuerdo: escenas familiares que por momentos emergen reconocibles y por momentos se disuelven en el ruido y el líquido.',
+      p2: 'La superposición de capas sobre pantallas dobles de tul y la proyección alternan momentos de alto contraste con zonas de bajo contraste donde las imágenes se funden por transparencia.'
     },
     {
       t: '07. Recorrido visual y dimensión temporal',
-      c: 'Despliegue temporal de la mirada mediante fijaciones foveales y movimientos sacádicos como decisión estética singular.',
-      k: 'Puntos de detención y tensión, movimiento del carrusel, circuitos cerrados o fugas espaciales y contraste entre salto sacádico y movimiento de cámara.'
+      p1: 'La mirada se despliega en el tiempo mediante fijaciones y desplazamientos espaciales que cada espectador decide al caminar la instalación, articulando el tiempo pasado del archivo VHS con el flujo presente de la performance.',
+      p2: 'El giro automatizado del carrusel sobre el cabezal del retroproyector, los puntos de tensión lumínica en la sala y el contraste entre los saltos de rebobinado y la continuidad del movimiento construyen un recorrido abierto y multisensorial.'
     }
   ];
 
   const carousel = document.getElementById('eje-panel');
-  const dotsWrap = document.getElementById('biblio-dots');
   if (!carousel) return;
 
   carousel.classList.remove('card');
@@ -324,20 +324,27 @@ document.querySelectorAll('.plan-tab').forEach(el => {
       eje => `
       <article class="biblio-slide">
         <h4>${eje.t}</h4>
-        <p style="color:var(--text); margin-bottom:8px;"><strong>Concepto:</strong> ${eje.c}</p>
-        <p style="color:var(--muted);"><strong>Técnica:</strong> ${eje.k}</p>
+        <p style="color:var(--text); margin-bottom:8px;">${eje.p1}</p>
+        <p style="color:var(--muted);">${eje.p2}</p>
       </article>
     `
     )
     .join('');
 
-  if (dotsWrap) {
-    dotsWrap.innerHTML = ejes
-      .map((_, idx) => `<span class="biblio-dot-item ${idx === 0 ? 'active' : ''}"></span>`)
-      .join('');
+  let dotsWrap = document.getElementById('biblio-dots');
+  if (!dotsWrap) {
+    dotsWrap = document.createElement('div');
+    dotsWrap.id = 'biblio-dots';
+    dotsWrap.className = 'biblio-dots mono';
+    dotsWrap.setAttribute('aria-hidden', 'true');
+    carousel.insertAdjacentElement('afterend', dotsWrap);
   }
 
-  const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll('.biblio-dot-item')) : [];
+  dotsWrap.innerHTML = ejes
+    .map((_, idx) => `<span class="biblio-dot-item ${idx === 0 ? 'active' : ''}"></span>`)
+    .join('');
+
+  const dots = Array.from(dotsWrap.querySelectorAll('.biblio-dot-item'));
   carousel.addEventListener(
     'scroll',
     () => {

@@ -381,30 +381,83 @@
   });
   scene.add(polaroidGroup);
 
+  // Performer de cuerpo entero apoyada en el piso (y = 0)
   const performerGroup = new THREE.Group();
   performerGroup.position.set(-0.25, 0, -0.68);
   const bodyMat = new THREE.MeshStandardMaterial({ color: 0x292524, roughness: 0.75 });
+  const pantsMat = new THREE.MeshStandardMaterial({ color: 0x1c1917, roughness: 0.82 });
+  const shoeMat = new THREE.MeshStandardMaterial({ color: 0x11100f, roughness: 0.65 });
   const skinMat = new THREE.MeshStandardMaterial({ color: 0xd6b49c, roughness: 0.65 });
 
-  const torso = createCapsuleMesh(0.13, 0.42, bodyMat);
-  torso.position.y = 1.12;
+  function createLegAssembly(sideSign) {
+    const legRoot = new THREE.Group();
+    legRoot.position.set(sideSign * 0.085, 0.88, 0.02);
+
+    const thigh = createCapsuleMesh(0.056, 0.36, pantsMat);
+    thigh.position.set(0, -0.2, 0.02);
+    thigh.rotation.x = -0.06;
+
+    const shin = createCapsuleMesh(0.044, 0.36, pantsMat);
+    shin.position.set(0, -0.56, 0.03);
+    shin.rotation.x = 0.04;
+
+    const foot = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.05, 0.21), shoeMat);
+    foot.position.set(0, -0.855, 0.075);
+
+    legRoot.add(thigh, shin, foot);
+    return legRoot;
+  }
+
+  const leftLeg = createLegAssembly(-1);
+  const rightLeg = createLegAssembly(1);
+  performerGroup.add(leftLeg, rightLeg);
+
+  const pelvis = new THREE.Mesh(new THREE.SphereGeometry(0.125, 18, 16), pantsMat);
+  pelvis.scale.set(1.15, 0.75, 0.9);
+  pelvis.position.set(0, 0.91, 0.02);
+  performerGroup.add(pelvis);
+
+  const upperBody = new THREE.Group();
+  upperBody.position.set(0, 0.94, 0.02);
+
+  const torso = createCapsuleMesh(0.125, 0.38, bodyMat);
+  torso.position.set(0, 0.21, 0.02);
   torso.rotation.x = 0.14;
-  performerGroup.add(torso);
+  upperBody.add(torso);
+
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.048, 0.09, 14), skinMat);
+  neck.position.set(0, 0.45, 0.05);
+  upperBody.add(neck);
 
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.105, 20, 20), skinMat);
-  head.position.set(0, 1.52, 0.06);
-  performerGroup.add(head);
+  head.position.set(0, 0.58, 0.06);
+  upperBody.add(head);
 
-  const leftArm = createCapsuleMesh(0.036, 0.36, bodyMat);
-  leftArm.position.set(-0.18, 1.16, 0.18);
-  leftArm.rotation.set(0.85, 0, 0.25);
-  performerGroup.add(leftArm);
+  function createArmAssembly(sideSign, baseRotX, baseRotZ, posX, posY, posZ) {
+    const armPivot = new THREE.Group();
+    armPivot.position.set(posX, posY, posZ);
+    armPivot.rotation.set(baseRotX, 0, baseRotZ);
 
-  const rightArm = createCapsuleMesh(0.036, 0.36, bodyMat);
-  rightArm.position.set(0.17, 1.18, 0.22);
-  rightArm.rotation.set(0.95, 0, -0.2);
-  performerGroup.add(rightArm);
+    const upperArm = createCapsuleMesh(0.036, 0.22, bodyMat);
+    upperArm.position.y = -0.11;
 
+    const forearm = createCapsuleMesh(0.031, 0.2, skinMat);
+    forearm.position.set(0, -0.29, 0.05);
+    forearm.rotation.x = 0.35;
+
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.034, 14, 12), skinMat);
+    hand.scale.set(0.9, 0.75, 1.25);
+    hand.position.set(sideSign * 0.01, -0.39, 0.11);
+
+    armPivot.add(upperArm, forearm, hand);
+    return armPivot;
+  }
+
+  const leftArm = createArmAssembly(-1, 0.78, 0.24, -0.165, 0.34, 0.06);
+  const rightArm = createArmAssembly(1, 0.88, -0.2, 0.165, 0.34, 0.06);
+  upperBody.add(leftArm, rightArm);
+
+  performerGroup.add(upperBody);
   scene.add(performerGroup);
 
   const tulleCurtains = [];
@@ -471,12 +524,12 @@
       camPos: new THREE.Vector3(3.6, 2.5, 4.1),
       target: new THREE.Vector3(0, 1.05, 0),
       html: `
-        <h4>Dispositivo Óptico-Performático</h4>
+        <h4>Dispositivo</h4>
         <p>Hibridación en vivo entre cinta VHS, retroproyector analógico intervenido con tintas y carrusel motorizado de CDs y prismas.</p>
         <ul class="dropbox-list">
-          <li><strong>Fuente lumínica:</strong> Proyector digital cercano apuntando al vidrio esmerilado.</li>
-          <li><strong>Refracción:</strong> Brazo articulado con servo y carrusel frente al cabezal cerrado.</li>
-          <li><strong>Envolvente:</strong> 4 pantallas de tul translúcidas en recorrido 360°.</li>
+          <li><strong>Fuente lumínica:</strong> Proyector digital apuntando al retroproyector.</li>
+          <li><strong>Refracción:</strong> Brazo articulado con servo y carrusel frente al cabezal del retroproyector.</li>
+          <li><strong>Envolvente:</strong> Pantallas translúcidas.</li>
         </ul>
       `
     },
@@ -488,9 +541,9 @@
         <h4>Sensado Táctil y Motorización</h4>
         <p>Los 3 frascos de tinta recubiertos con cinta de cobre funcionan como sensores capacitivos sin botonera en escena.</p>
         <ul class="dropbox-list">
-          <li><strong>Arduino UNO:</strong> Lectura analógica A0–A2 (1 MΩ → GND) y PWM en Pin ~9.</li>
-          <li><strong>Potencia:</strong> MOSFET IRF830 + diodo 1N4007 + resistencia 1 kΩ/10 kΩ.</li>
-          <li><strong>Actuador:</strong> Motor DC 4,5V en el extremo del brazo de micrófono.</li>
+          <li><strong>Arduino UNO:</strong> Lectura analógica A0–A2 y Activacion de motor con pin digital.</li>
+          <li><strong>Potencia:</strong> Transistor MOSFET IRF830 + diodo 1N4007 + resistencia 1 kΩ.</li>
+          <li><strong>Actuador:</strong> Motor DC 4,5V en el extremo del brazo del carrusel.</li>
         </ul>
       `
     },
@@ -509,7 +562,7 @@
       `
     },
     galeria: {
-      title: '[POLAROIDS]',
+      title: '[PLANOS]',
       camPos: new THREE.Vector3(1.55, 1.72, 1.15),
       target: new THREE.Vector3(0.72, 0.9, -0.02),
       html: `
@@ -546,6 +599,21 @@
   const dropboxBody = document.getElementById('dropbox-body');
   const dropboxToggle = document.getElementById('dropbox-toggle');
 
+  if (dropboxPanel) {
+    dropboxPanel.classList.remove('collapsed');
+  }
+  if (dropboxToggle) {
+    dropboxToggle.style.display = 'none';
+    dropboxToggle.setAttribute('aria-expanded', 'true');
+  }
+
+  function resizeRenderer() {
+    if (!wrap.clientWidth || !wrap.clientHeight) return;
+    camera.aspect = wrap.clientWidth / wrap.clientHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+  }
+
   function select3DSection(key) {
     const info = sectionData[key] || sectionData.general;
     document.querySelectorAll('.btn-3d-nav').forEach(btn => {
@@ -553,10 +621,6 @@
     });
     if (dropboxPanel) {
       dropboxPanel.classList.remove('collapsed');
-      if (dropboxToggle) {
-        dropboxToggle.textContent = 'Cerrar ✕';
-        dropboxToggle.setAttribute('aria-expanded', 'true');
-      }
     }
     if (dropboxTitle) dropboxTitle.textContent = info.title;
     if (dropboxBody) {
@@ -595,13 +659,7 @@
   });
 
   select3DSection('general');
-  if (window.innerWidth <= 768 && dropboxPanel) {
-    dropboxPanel.classList.add('collapsed');
-    if (dropboxToggle) {
-      dropboxToggle.textContent = 'Abrir +';
-      dropboxToggle.setAttribute('aria-expanded', 'false');
-    }
-  }
+  resizeRenderer();
 
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
@@ -663,10 +721,7 @@
   });
 
   window.addEventListener('resize', () => {
-    if (!wrap.clientWidth || !wrap.clientHeight) return;
-    camera.aspect = wrap.clientWidth / wrap.clientHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    resizeRenderer();
   });
 
   const clock = new THREE.Clock();
@@ -681,8 +736,11 @@
     });
 
     performerGroup.position.y = Math.sin(t * 1.6) * 0.012;
-    rightArm.rotation.x = 0.95 + Math.sin(t * 2.1) * 0.08;
-    leftArm.rotation.x = 0.85 + Math.cos(t * 1.7) * 0.07;
+    upperBody.rotation.x = Math.sin(t * 1.6) * 0.03;
+    rightArm.rotation.x = 0.88 + Math.sin(t * 2.1) * 0.08;
+    leftArm.rotation.x = 0.78 + Math.cos(t * 1.7) * 0.07;
+    rightLeg.rotation.x = Math.sin(t * 1.2) * 0.025;
+    leftLeg.rotation.x = -Math.sin(t * 1.2) * 0.025;
 
     tulleCurtains.forEach(tc => {
       const posAttr = tc.mesh.geometry.attributes.position;

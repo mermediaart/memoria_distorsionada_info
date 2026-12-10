@@ -292,10 +292,10 @@ body.is-rewinding .vhs-scanlines {
   border-radius: 6px; width: fit-content; pointer-events: none;
 }
 
-/* Escena 3D + Drop Box */
+/* Escena 3D + Drop Box siempre visible */
 .stage-3d-layout {
   display: grid;
-  grid-template-columns: 1fr 290px;
+  grid-template-columns: minmax(0, 1fr) 290px;
   gap: 16px;
   align-items: stretch;
   margin-bottom: 18px;
@@ -342,8 +342,9 @@ body.is-rewinding .vhs-scanlines {
 }
 
 .dropbox-panel {
+  width: 100%;
   background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--amber);
-  border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+  border-radius: 10px; padding: 16px; display: flex; flex-direction: column; justify-content: flex-start;
   gap: 12px; max-height: 540px; overflow-y: auto;
 }
 .dropbox-header {
@@ -352,10 +353,8 @@ body.is-rewinding .vhs-scanlines {
 }
 .dropbox-title { color: var(--amber); font-size: 0.82rem; }
 .dropbox-toggle {
-  background: transparent; border: 1px solid var(--border); color: var(--muted);
-  padding: 2px 8px; border-radius: 4px; font-size: 0.72rem; cursor: pointer;
+  display: none;
 }
-.dropbox-toggle:hover { color: var(--amber); border-color: var(--amber); }
 .dropbox-body { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
 .dropbox-body h4 { color: var(--text); font-size: 0.9rem; margin-bottom: 6px; }
 .dropbox-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
@@ -371,7 +370,9 @@ body.is-rewinding .vhs-scanlines {
   font-family: var(--font-mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .dropbox-panel.collapsed .dropbox-body,
-.dropbox-panel.collapsed .dropbox-footer { display: none; }
+.dropbox-panel.collapsed .dropbox-footer {
+  display: block;
+}
 
 .plan-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
 .plan-tab {
@@ -379,8 +380,6 @@ body.is-rewinding .vhs-scanlines {
   padding: 8px 14px; border-radius: 6px; font-size: 0.8rem; cursor: pointer;
 }
 .plan-tab.active, .plan-tab:hover { color: var(--amber); border-color: var(--amber); }
-
-
 
 /* Ocultar botones de ejes y convertir la zona en carrusel */
 .eje-tabs {
@@ -523,11 +522,7 @@ body.is-rewinding .vhs-scanlines {
     font-size: 0.62rem; max-width: 92%; white-space: normal; text-align: center; border-radius: 8px;
   }
 
-  .dropbox-panel { max-height: none; gap: 0; }
-  .dropbox-header { cursor: pointer; border-bottom: none; padding-bottom: 0; }
-  .dropbox-panel:not(.collapsed) .dropbox-header {
-    border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px;
-  }
+  .dropbox-panel { max-height: none; gap: 10px; }
 
   .plan-custom { padding: 14px; overflow-x: auto; }
   .plan-svg { min-width: 620px; }
